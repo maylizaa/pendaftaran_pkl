@@ -41,6 +41,7 @@ function userLogin($conn) {
     session_regenerate_id(true);
     $_SESSION["user_id"] = $user["id"];
     $_SESSION["user_role"] = $user["role"];
+     $_SESSION["name"] = $user["username"];
 
     // masuk ke index
     header("Location: index.php");

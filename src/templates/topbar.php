@@ -51,11 +51,11 @@
                     <div>
 
                         <p class="text-sm font-semibold text-slate-700">
-                            Mayliza
+                            <?php echo $_SESSION["name"]; ?>
                         </p>
 
                         <p class="text-xs text-slate-400">
-                            Siswa
+                            <?php echo $_SESSION["user_role"]; ?>
                         </p>
 
                     </div>

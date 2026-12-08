@@ -1,5 +1,6 @@
 
 <?php
+session_start();
 require_once __DIR__ . '/config/koneksi.php';
 
 function tambahTempatPKL($conn) {
@@ -37,17 +38,21 @@ if (isset($_POST['simpan'])) {
 
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Tempat PKL</title>
+<?php include_once("templates/header.php"); ?>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
+    <div class="flex min-h-screen">
 
-<body class="bg-gray-50 min-h-screen">
+        <!-- ================= SIDEBAR ================= -->
+        <?php include_once("templates/sidebar.php"); ?>
+        <!-- ================= KONTEN ================= -->
+        <main class="ml-64 flex-1">
+
+            <!-- TOPBAR -->
+            <?php include_once("templates/topbar.php"); ?>
+
+            <!-- ISI -->
+            <section class="p-8">
+              <div class="bg-gray-50 min-h-screen">
 
     <div class="max-w-5xl mx-auto px-6 py-8">
 
@@ -212,5 +217,12 @@ if (isset($_POST['simpan'])) {
 
     </div>
 
-</body>
-</html>
+</div>
+            </section>
+
+        </main>
+
+    </div>
+
+<?php include_once("templates/footer.php"); ?>
+

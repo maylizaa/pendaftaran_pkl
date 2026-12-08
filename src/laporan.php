@@ -30,7 +30,7 @@ include_once("templates/header.php");?>
                 </h1>
 
                 <p class="mt-1 text-sm text-gray-500">
-                    Upload dan lihat laporan kegiatan PKL kamu.
+                   Update Laporan Kegiatan PKL
                 </p>
             </div>
 
@@ -39,6 +39,7 @@ include_once("templates/header.php");?>
             <!-- end -->
 
 
+            <?php if($_SESSION["user_role"] === "siswa") : ?>
             <!-- FORM UPLOAD -->
             <div class="rounded-xl bg-white p-6 shadow-sm">
 
@@ -131,7 +132,6 @@ include_once("templates/header.php");?>
 
             </div>
 
-
             <!-- RIWAYAT LAPORAN -->
             <div class="mt-6 rounded-xl bg-white p-6 shadow-sm">
 
@@ -141,7 +141,7 @@ include_once("templates/header.php");?>
                     </h2>
 
                     <p class="text-sm text-gray-500">
-                        Daftar laporan yang sudah kamu upload.
+                        Daftar laporan.
                     </p>
                 </div>
 
@@ -260,6 +260,131 @@ include_once("templates/header.php");?>
                 </div>
 
             </div>
+            <?php else : ?>
+                <div class="mt-6 rounded-xl bg-white p-6 shadow-sm">
+
+                <div class="mb-5">
+                    <h2 class="text-lg font-semibold text-gray-800">
+                        Daftar Laporan
+                    </h2>
+                </div>
+
+
+                <!-- TABLE -->
+                <div class="overflow-x-auto">
+
+                    <table class="w-full text-left text-sm">
+
+                        <thead>
+                            <tr class="border-b border-gray-100 text-gray-500">
+
+                                <th class="px-4 py-3 font-medium">
+                                    No
+                                </th>
+
+                                <th class="px-4 py-3 font-medium">
+                                    Judul
+                                </th>
+
+                                <th class="px-4 py-3 font-medium">
+                                    Tanggal Upload
+                                </th>
+
+                                <th class="px-4 py-3 font-medium">
+                                    Status
+                                </th>
+
+                                <th class="px-4 py-3 font-medium">
+                                    Aksi
+                                </th>
+
+                            </tr>
+                        </thead>
+
+
+                        <tbody>
+
+                            <!-- DATA 1 -->
+                            <tr class="border-b border-gray-100">
+
+                                <td class="px-4 py-4">
+                                    1
+                                </td>
+
+                                <td class="px-4 py-4 font-medium text-gray-800">
+                                    Laporan Praktik Kerja Lapangan
+                                </td>
+
+                                <td class="px-4 py-4 text-gray-500">
+                                    06 Oktober 2026
+                                </td>
+
+                                <td class="px-4 py-4">
+
+                                    <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-600">
+                                        Diterima
+                                    </span>
+
+                                </td>
+
+                                <td class="px-4 py-4">
+
+                                    <button
+                                        type="button"
+                                        class="rounded-lg bg-blue-50 px-3 py-2 text-xs font-medium text-blue-600 hover:bg-blue-100"
+                                    >
+                                        Lihat
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+
+                            <!-- DATA 2 -->
+                            <tr class="border-b border-gray-100">
+
+                                <td class="px-4 py-4">
+                                    2
+                                </td>
+
+                                <td class="px-4 py-4 font-medium text-gray-800">
+                                    Dokumentasi Kegiatan PKL
+                                </td>
+
+                                <td class="px-4 py-4 text-gray-500">
+                                    05 Oktober 2026
+                                </td>
+
+                                <td class="px-4 py-4">
+
+                                    <span class="rounded-full bg-yellow-100 px-3 py-1 text-xs font-medium text-yellow-600">
+                                        Menunggu
+                                    </span>
+
+                                </td>
+
+                                <td class="px-4 py-4">
+
+                                    <button
+                                        type="button"
+                                        class="rounded-lg bg-blue-50 px-3 py-2 text-xs font-medium text-blue-600 hover:bg-blue-100"
+                                    >
+                                        Lihat
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+            <?php endif; ?>
 
         </section>
 

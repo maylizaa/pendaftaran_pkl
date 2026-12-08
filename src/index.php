@@ -36,7 +36,7 @@ if (!isset($_SESSION["user_id"])) {
                     </p>
 
                     <h1 class="text-2xl font-bold mt-2">
-                        Halo, Mayliza!
+                        Halo, <?php echo $_SESSION["name"]; ?>
                     </h1>
 
                     <p class="text-blue-100 text-sm mt-2">
@@ -319,6 +319,4 @@ if (!isset($_SESSION["user_id"])) {
 
     </div>
 
-</body>
-
-</html>
+<?php include_once("templates/footer.php"); ?>

@@ -8,12 +8,55 @@ if (!isset($_SESSION["user_id"])) {
     die();
 }
 
+$user = $_SESSION["user_id"];
 function allDataTempat($conn) {
     $stmt = $conn->query("SELECT * FROM tempat_pkl");
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
+function hapusTempat($conn) {
+    $id = $_POST["id"];
+    $stmt = $conn->prepare("DELETE FROM tempat_pkl WHERE id = ?");
+    $stmt->execute([$id]);
+    return $stmt->rowCount();
+}
+
+function pilihTempat($conn, $user) {
+    $id = $_POST["id"];
+    $stmt = $conn->prepare("UPDATE siswa SET tempat_id = ? WHERE user_id = ?");
+    $stmt->execute([$id, $user]);
+    return $stmt->rowCount();
+}
+
 $tempat = allDataTempat($conn);
+
+if (isset($_POST["pilih"])) {
+    $pilih = pilihTempat($conn, $user);
+    if ($pilih > 0) {
+        echo "
+        <script>
+        alert('Tempat PKL berhasil dipilih!');
+        window.location.href = 'tempat.php';
+        </script>
+        ";
+        die();
+    }
+}
+
+if (isset($_POST["hapus"])) {
+    $hapus = hapusTempat($conn);
+    if ($hapus > 0) {
+        echo "
+        <script>
+        alert('Tempat PKL berhasil dihapus!');
+        window.location.href = 'tempat.php';
+        </script>
+        ";
+        die();
+    }
+}
+
+
 
 ?>
 
@@ -81,19 +124,6 @@ include_once("templates/header.php");?>
                         </p>
                     </div>
 
-                    <!-- SEARCH -->
-                    <div class="relative">
-                        <input
-                            type="text"
-                            placeholder="Cari tempat PKL..."
-                            class="w-full rounded-lg border border-gray-200 px-4 py-2.5 pl-10 text-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100 md:w-72"
-                        >
-
-                        <span class="absolute left-3 top-2.5 text-gray-400">
-                            🔍
-                        </span>
-                    </div>
-
                 </div>
 
             </div>
@@ -158,16 +188,13 @@ include_once("templates/header.php");?>
 
                         </div>
 
-                        <div class="mt-5">
-
-                            <a
-                                href="pendaftaran.php"
-                                class="block rounded-lg bg-blue-600 px-4 py-2.5 text-center text-sm font-medium text-white transition hover:bg-blue-700"
-                            >
+                        <form action="" method="post" class="mt-5 w-full">
+                            <input type="hidden" name="id" value="<?= $pkl['id']; ?>">
+                            <button type="submit" name="pilih" class="block w-full mt-5 rounded-lg bg-blue-600 px-4 py-2.5 text-center text-sm font-medium text-white transition hover:bg-blue-700" onclick="return confirm('Yakin Memilih Tempat PKL ini ?')">
                                 Pilih Tempat PKL
-                            </a>
+                            </button>
 
-                        </div>
+                        </form>
 
                     </div>
                     <?php else: ?>
@@ -203,6 +230,24 @@ include_once("templates/header.php");?>
                             <p>
                                 👥 <?= $pkl['kuota']; ?> siswa
                             </p>
+
+                        </div>
+                        <div class="mt-5 flex gap-2">
+
+                            <a
+                                href="ubahTempat.php?id=<?= $pkl["id"]; ?>"
+                                class="block w-full rounded-lg bg-blue-600 px-4 py-2.5 text-center text-sm font-medium text-white transition hover:bg-blue-700"
+                            >
+                               Ubah
+                            </a>
+
+                            <form action="" method="post" class="w-full">
+                                <input type="hidden" name="id" value="<?= $pkl["id"]; ?>">
+                                <button type="submit" name="hapus" onclick="return confirm('yakin hapus tempat PKL ?')" class="w-full rounded-lg bg-red-600 px-4 py-2.5 text-center text-sm font-medium text-white transition hover:bg-red-700">
+                                    Hapus
+                                </button>
+                            </form>
+                            
 
                         </div>
                     </div>
